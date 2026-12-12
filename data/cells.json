@@ -4809,10 +4809,10 @@
       "foreground_detection": "new KnockUI may start Docked only when an actual resumed FullFourTapActivity is confirmed",
       "trigger_layer": "CornerAccessibilityService unchanged; DrawingOverlay chooses docked/floating centrally",
       "ime_priority": "implemented candidate: Full 4Tap IME may suspend Docked KnockUI; KnockUI App Search IME does not suspend it",
-      "close_full_4tap": "explicit Full 4Tap close keeps current Docked geometry until the last FullFourTapActivity stop is confirmed, then returns KnockUI to Floating",
+      "close_full_4tap": "12.12.2026. Собственный X в шапке «КОМАНДЫ» закрывает Full4Tap. После закрытия открывается Floating Рисование с пустыми XY в AUTO. Нижний X Рисования закрывает KnockUI, сохраняя открытый Full4Tap. Back сохраняет свой маршрут. Проверка новых переходов на устройстве предстоит.",
       "android_navigation": "system Navigation Bar / gesture area remains system-owned and visible; inner Android Back mirrors visible Back, root Commands Android Back exits Full 4Tap",
       "transition_defect": "physical review found brief white flash and intermittent persistent white field on Docked→Floating/close paths; correction and focused lifecycle diagnostics are priority before external field trials",
-      "transition_target": "Docked compact → Floating compact should avoid unnecessary hide/resize/show; restore visible Floating KnockUI before finishing Full 4Tap; Full 4Tap uses dark window background",
+      "transition_target": "При закрытии Full показывать Floating после подтверждения остановки Full и готовности конечных размеров окна.",
       "app_search_docked": "implemented candidate: App Search keeps KnockUI active, uses canonical Close asset, and removes FLAG_LAYOUT_IN_SCREEN while focusable so Android navigation area remains system-owned",
       "transition_fix": "implemented candidate: compact Docked↔Floating uses synchronous resize without alpha-hide; Full 4Tap Activities use dark window background",
       "android_back": "implemented candidate: inner screens keep their Back semantics; root Commands system Back exits Full 4Tap to Floating KnockUI",
@@ -5046,10 +5046,10 @@
     "id": "android-ui-backlog-2026-11",
     "section": "roadmap",
     "order": 27,
-    "title": "Android — единая таблица APP, WEB и AI/AI-SC (21.11.2026)",
+    "title": "Android — план доработок 4Tap от 12.12.2026",
     "group": "ROADMAP",
-    "short": "Этап 3.1–3.2: ярлычок Floating с бирюзовой подложкой, drag и сохранение позиции. CI PASS 45040330967; требуется device PASS. CP7 неизменна.",
-    "description": "Обновлённый пользовательский план 21.11.2026. Исторические этапы каталога APP, Ярлыков и KnockUI имеют различные подтверждённые device/CI статусы; не считать их заново неисполненными или полностью принятыми. В 4tap-app утверждены одна общая таблица APP, универсальный запуск по имени/иконке, однострочный AI для WEB и раскрываемый AI-SC. Ближняя очередь: довести NotebookTableView и подключить все APP-списки → WEB-выбор через обычный браузер и AI → Контекст → сквозные Android испытания. Двухстрочный AI-SC, клавиатура и отдельная поверхность ответа ScreenCart отложены до специальных решений. Подробности в приватных ROADMAP.md, CURRENT-STATE.md и design/ai/README.md; прежние планы сохранены в архиве проекта.",
+    "short": "Утверждены семь ЗРП. В первую очередь проверяем закрытие Full4Tap, Клавиатуры и Рисования, затем высоту строк Контекста.",
+    "description": "Этап 3.1–3.2: ярлычок Floating с бирюзовой подложкой, drag и сохранение позиции. CI PASS 45040330967; требуется device PASS. CP7 неизменна. Обновлённый пользовательский план 21.11.2026. Исторические этапы каталога APP, Ярлыков и KnockUI имеют различные подтверждённые device/CI статусы; не считать их заново неисполненными или полностью принятыми. В 4tap-app утверждены одна общая таблица APP, универсальный запуск по имени/иконке, однострочный AI для WEB и раскрываемый AI-SC. Ближняя очередь: довести NotebookTableView и подключить все APP-списки → WEB-выбор через обычный браузер и AI → Контекст → сквозные Android испытания. Двухстрочный AI-SC, клавиатура и отдельная поверхность ответа ScreenCart отложены до специальных решений. Подробности в приватных ROADMAP.md, CURRENT-STATE.md и design/ai/README.md; прежние планы сохранены в архиве проекта.",
     "purpose": "Единая карта приоритетов Android после ревизии, с разделением принятых решений, существующего кода, испытаний и будущих задач.",
     "kind": "core",
     "models": [
@@ -5101,7 +5101,8 @@
       "26_stage3_transition_audit": "22.11.2026 этап 3 начат только с аудита текущей архитектуры; Android-код не изменялся. DrawingOverlay.updateCompactWindowComposition мгновенно переключает WindowManager geometry; updateWindowComposition для expanded скрывает alpha=0, на кадре меняет геометрию и раскрывает alpha=1. DockedFourTap управляет отдельно overlay/Full Activity, поэтому пространственный переход Floating→Full требует контракта по разным окнам. Предлагается начальный управляемый опыт Floating→Docked/Full и обратный, без самостоятельной навигации и сброса состояния; длительность/кривая не утверждены. Сохранить ограничения lifecycle, Back/Close, IME, Room; далее после согласования — адресный код + CI + device PASS.",
       "27_stage3_approved_sequence": "22.11.2026 утверждён новый порядок этапа 3: 3.1 — выступающий общий ярлычок и свободное перемещение Floating KnockUI; 3.2 — сохранение и восстановление координат после перемещений/Full/переключений; 3.3 — анимация произвольного Floating→Full/Docked; 3.4 — обратное сворачивание в последнюю Floating-позицию; 3.5 — единый механизм остальных переходов. Контрольная ветка control-point-7 остаётся неподвижной.",
       "28_stage3_drag_candidate": "Android-кандидат 3.1–3.2: 22.11.2026. В приватном 4tap-app используется исходный design/knockui/icons/drag_handle.svg (Android vector exact paths), зона захвата испытательно 48×24dp и x=4dp, выступает сверху слева, не меняя рабочее пространство основного Floating. Непосредственный drag через WindowManager x/y, с ограничением в границах дисплея, сохранение позиции в локальных настройках и восстановление после Full/Docked. Без изменений Room, навигации и существующих кнопок. Android code 10c1d4b15fc9986899cfe46508153ee8bdfb6f1e; CI Actions 45027458457 SUCCESS / CI PASS (assembleDebug + testDebugUnitTest, APK uploaded), Device PASS отсутствует. Этапы 3.3–3.5 не реализованы.",
-      "29_stage3_drag_teal_background": "22.11.2026: пользователь уточнил, что выступающий ярлычок перемещения Floating KnockUI должен быть на бирюзовом фоне, таком же как управляющая полоса K. Исправлен DrawingOverlay.kt: под исходным белым SVG захвата нарисована заливка FourTapDesign.brandTeal с округлением верхнего контура. Размеры, SVG, drag и сохранение координат не менялись. Android commit c0b206ef3e3f9607457884a924b724935f0b26b8, CI Actions 45040330967 SUCCESS / CI PASS (assembleDebug, testDebugUnitTest, APK uploaded), device PASS ожидается."
+      "29_stage3_drag_teal_background": "22.11.2026: пользователь уточнил, что выступающий ярлычок перемещения Floating KnockUI должен быть на бирюзовом фоне, таком же как управляющая полоса K. Исправлен DrawingOverlay.kt: под исходным белым SVG захвата нарисована заливка FourTapDesign.brandTeal с округлением верхнего контура. Размеры, SVG, drag и сохранение координат не менялись. Android commit c0b206ef3e3f9607457884a924b724935f0b26b8, CI Actions 45040330967 SUCCESS / CI PASS (assembleDebug, testDebugUnitTest, APK uploaded), device PASS ожидается.",
+      "plan_2026_12_12": "4TapApp-ЗРП-001 — закрытие и возврат. 002 — строки Контекста 52 dp. 003 — добровольная проверка Тап-Тапов до сохранения. 004 — Контакты при назначении и смене адресата. 005 — возврат через Android. 006 — выборочная очистка. 007 — очистка назначений и возврат в исходное состояние. Резерв Р01 — зависание при активации, если воспроизведётся. Проверки на телефоне после 002, 004, 005 и 007."
     },
     "constraints": [
       "Не менять рабочий KnockUI/Room/Back/Close до утверждения конкретного решения и соответствующих SVG.",
@@ -5189,7 +5190,8 @@
       "expanded_mode": "same View/window resized to full screen while hidden; expandedRect above lower KnockUI",
       "failed_attempt": "persistent full-screen touch-region attempt used ViewTreeObserver.OnComputeInternalInsetsListener and failed compileDebugKotlin; fully removed",
       "full_4tap_ime": "separate Docked IME priority candidate hides the lower Docked KnockUI while Activity IME is visible; App Search retains its own expanded-overlay IME contract",
-      "checkpoint_3": "Full → ABCD + lower working KnockUI: PASS; Keyboard → ABCD repeated passes, initial isolated crash unresolved."
+      "checkpoint_3": "Full → ABCD + lower working KnockUI: PASS; Keyboard → ABCD repeated passes, initial isolated crash unresolved.",
+      "keyboard_close": "12.12.2026. Верхний X Клавиатуры открывает Рисование с пустыми XY в AUTO. Нижний X закрывает KnockUI, сохраняя Full4Tap, если он открыт. Back возвращает к прежнему состоянию. Предстоит проверка на устройстве."
     },
     "constraints": [
       "Expanded surfaces are not remembered working panels.",
